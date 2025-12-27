@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио Маши</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a2e36;
+            --container-bg: #1d5564;
+            --text-color: #f0f8ff;
+            --primary: #2a9d8f;
+            --secondary: #e76f51;
+            --accent: #e9c46a;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --border-color: #2a9d8f;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            
+            --light-bg-color: #f5f7fa;
+            --light-container-bg: #ffffff;
+            --light-text-color: #2c3e50;
+            --light-primary: #3498db;
+            --light-secondary: #e74c3c;
+            --light-accent: #f39c12;
+            --light-shadow: rgba(0, 0, 0, 0.1);
+            --light-border-color: #3498db;
+            --light-card-bg: #f8f9fa;
+            
+            --xmas-bg-color: #0a2e24;
+            --xmas-container-bg: #1a4538;
+            --xmas-primary: #c62828;
+            --xmas-secondary: #2e7d32;
+            --xmas-accent: #ffd54f;
+            --xmas-border-color: #ffd54f;
+            
+            --normal-bg-color: #0a2e36;
+            --normal-container-bg: #1d5564;
+            --normal-primary: #2a9d8f;
+            --normal-secondary: #e76f51;
+            --normal-accent: #e9c46a;
+            --normal-border-color: #2a9d8f;
+        }
+        
+        body.light-theme {
+            --bg-color: var(--light-bg-color);
+            --container-bg: var(--light-container-bg);
+            --text-color: var(--light-text-color);
+            --primary: var(--light-primary);
+            --secondary: var(--light-secondary);
+            --accent: var(--light-accent);
+            --shadow: var(--light-shadow);
+            --border-color: var(--light-border-color);
+            --card-bg: var(--light-card-bg);
+        }
+        
+        body.xmas-theme {
+            --bg-color: var(--xmas-bg-color);
+            --container-bg: var(--xmas-container-bg);
+            --primary: var(--xmas-primary);
+            --secondary: var(--xmas-secondary);
+            --accent: var(--xmas-accent);
+            --border-color: var(--xmas-border-color);
+        }
+        
+        body.xmas-theme.light-theme {
+            --bg-color: #e8f5e9;
+            --container-bg: #ffffff;
+            --text-color: #1b5e20;
+            --primary: #c62828;
+            --secondary: #2e7d32;
+            --accent: #ff8f00;
+            --border-color: #c62828;
+            --card-bg: #f1f8e9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.5s, color 0.3s, border-color 0.3s;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            padding: 0;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(42, 157, 143, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(231, 111, 81, 0.05) 0%, transparent 20%);
+        }
+        
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0;
+        }
+        
+        body.xmas-theme .snowflakes {
+            opacity: 1;
+        }
+        
+        .snowflake {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: translateY(100vh) translateX(20px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .garland {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            z-index: 100;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        body.xmas-theme .garland {
+            opacity: 1;
+        }
+        
+        .light {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin: 0 15px;
+            animation: twinkle 2s infinite alternate;
+            position: relative;
+            top: 10px;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        header {
+            background-color: var(--container-bg);
+            padding: 1.5rem 2rem;
+            border-bottom: 3px solid var(--primary);
+            box-shadow: 0 4px 12px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 2.5rem;
+            color: var(--accent);
+            text-shadow: 2px 2px 4px var(--shadow);
+        }
+        
+        .theme-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .theme-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 8px var(--shadow);
+            transition: all 0.3s;
+        }
+        
+        .theme-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px var(--shadow);
+        }
+        
+        .theme-btn.active {
+            background-color: var(--secondary);
+            transform: scale(1.05);
+        }
+        
+        nav {
+            margin-top: 10px;
+            width: 100%;
+        }
+        
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 50px;
+            background-color: var(--card-bg);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-links a:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            animation: fadeIn 1s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        section {
+            background-color: var(--container-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px var(--shadow);
+            border-left: 5px solid var(--primary);
+            animation: slideIn 0.8s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px var(--shadow);
+        }
+        
+        h2 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        h2 i {
+            color: var(--primary);
+        }
+        
+        .highlight {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .song-grid, .wish-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .song-card, .wish-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .song-card:hover, .wish-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px var(--shadow);
+        }
+        
+        .song-card h3, .wish-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .wish-card .price {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border-color);
+        }
+        
+        .song-card .artist {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .song-card .complexity {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+        
+        .belt-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .belt {
+            width: 80%;
+            height: 60px;
+            background: linear-gradient(to right, white 0%, white 45%, #FFD700 45%, #FFD700 55%, white 55%, white 100%);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+            position: relative;
+            border: 2px solid #333;
+            animation: beltGlow 3s infinite alternate;
+        }
+        
+        @keyframes beltGlow {
+            0% { box-shadow: 0 5px 15px var(--shadow); }
+            100% { box-shadow: 0 5px 20px var(--accent); }
+        }
+        
+        .belt-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .progress-container {
+            margin: 20px 0;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            width: 0;
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            background-color: var(--container-bg);
+            text-align: center;
+            padding: 2rem;
+            border-top: 3px solid var(--primary);
+            margin-top: 3rem;
+        }
+        
+        footer p {
+            margin-bottom: 10px;
+        }
+        
+        .copyright {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        .ornament {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            opacity: 0;
+        }
+        
+        body.xmas-theme .ornament {
+            opacity: 1;
+        }
+        
+        .ornament-1 {
+            top: 20px;
+            right: 30px;
+            color: var(--xmas-primary);
+            font-size: 1.8rem;
+            animation: swing 4s infinite ease-in-out;
+        }
+        
+        .ornament-2 {
+            bottom: 20px;
+            left: 30px;
+            color: var(--xmas-secondary);
+            font-size: 2rem;
+            animation: swing 5s infinite ease-in-out reverse;
+        }
+        
+        .ornament-3 {
+            top: 50%;
+            right: 20px;
+            color: var(--xmas-accent);
+            font-size: 1.5rem;
+            animation: swing 3.5s infinite ease-in-out;
+        }
+        
+        @keyframes swing {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+        
+        ul {
+            padding-left: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .theme-controls {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .nav-links {
+                gap: 10px;
+            }
+            
+            .song-grid, .wish-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+        }
+        
+        .wish-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+        
+        .priority {
+            display: inline-block;
+            padding: 3px 10px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+        
+        .achievement-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--card-bg);
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="snowflakes" id="snowflakes"></div>
+    <div class="garland" id="garland"></div>
+    
+    <div class="ornament ornament-1">🎄</div>
+    <div class="ornament ornament-2">🎁</div>
+    <div class="ornament ornament-3">✨</div>
+    
+    <header>
+        <div class="logo">
+            <div class="logo-icon">🎸</div>
+            <h1>Маша из Каменск-Уральского</h1>
+        </div>
+        
+        <div class="theme-controls">
+            <button id="themeToggle" class="theme-btn">
+                <i class="fas fa-moon"></i> Светлая тема
+            </button>
+            <button id="xmasToggle" class="theme-btn active">
+                <i class="fas fa-tree"></i> Новогодняя
+            </button>
+        </div>
+        
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#about"><i class="fas fa-user"></i> Обо мне</a></li>
+                <li><a href="#music"><i class="fas fa-music"></i> Музыка</a></li>
+                <li><a href="#taekwondo"><i class="fas fa-fist-raised"></i> Тхэквондо</a></li>
+                <li><a href="#wishlist"><i class="fas fa-gift"></i> Виш-лист</a></li>
+                <li><a href="#plans"><i class="fas fa-bullseye"></i> Планы</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <section id="about">
+            <h2><i class="fas fa-star"></i> Обо мне</h2>
+            <p>Привет! Меня зовут <span class="highlight">Маша</span>, мне 11 лет, и я живу в городе <span class="highlight">Каменск-Уральский</span>.</p>
+            <p>Я увлекаюсь музыкой и спортом, что делает меня разносторонней и целеустремленной. Мои увлечения помогают мне развивать дисциплину, творческое мышление и уверенность в себе.</p>
+            
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Мои навыки:</span>
+                    <span id="skillPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="skillProgress"></div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="music">
+            <h2><i class="fas fa-guitar"></i> Моя музыкальная вселенная</h2>
+            <p>Я играю на гитаре уже больше года. Мне нравится разучивать песни моих любимых исполнителей. Особенно те, что имеют глубокий смысл и интересные аккорды.</p>
+            
+            <div class="song-grid">
+                <div class="song-card">
+                    <h3><i class="fas fa-play-circle"></i> Олимпос</h3>
+                    <span class="artist">Алёна Швец</span>
+                    <p class="complexity">Динамичный бой, быстрая смена аккордов (Am, C, Em, F, G)</p>
+                </div>
+                
+                <div class="song-card">
+                    <h3><i class="fas fa-play-circle"></i> Нелюбовь</h3>
+                    <span class="artist">Алёна Швец</span>
+                    <p class="complexity">Красивая и грустная, играется боем "восьмёрка" (Am, C, Em, G)</p>
+                </div>
+                
+                <div class="song-card">
+                    <h3><i class="fas fa-play-circle"></i> Ты солдат</h3>
+                    <span class="artist">Монеточка</span>
+                    <p class="complexity">Невыпущенная песня. Глубокий текст, аккорды: Fm, Gm, C, G, F</p>
+                </div>
+                
+                <div class="song-card">
+                    <h3><i class="fas fa-play-circle"></i> Мою первую любовь звали Ненависть</h3>
+                    <span class="artist">Алёна Швец</span>
+                    <p class="complexity">Каподастр на 3-м ладу (аккорды F, G, Am, C, E)</p>
+                </div>
+                
+                <div class="song-card">
+                    <h3><i class="fas fa-play-circle"></i> Кооператив Лебединое Озеро</h3>
+                    <span class="artist">Noize MC</span>
+                    <p class="complexity">Энергичная песня, аккорды с диезами (F#m, C#m)</p>
+                </div>
+                
+                <div class="song-card">
+                    <h3><i class="fas fa-play-circle"></i> Ведьм у нас сжигают</h3>
+                    <span class="artist">Алёна Швец</span>
+                    <p class="complexity">Эмоциональная песня с каподастром на 4-м ладу (F, C, Am, E)</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="taekwondo">
+            <h2><i class="fas fa-medal"></i> Тхэквондо ИТФ</h2>
+            <p>Я занимаюсь тхэквондо ИТФ уже полтора года. Этот спорт учит меня дисциплине, уважению к другим и уверенности в себе.</p>
+            
+            <div class="belt-container">
+                <div class="belt">
+                    <div class="belt-label">Бело-желтый пояс (9-й гып)</div>
+                </div>
+            </div>
+            
+            <p>Мой <span class="highlight">бело-желтый пояс</span> символизирует рост: чистота (белый) начала и первые лучики солнца (желтый) моих знаний и навыков.</p>
+            
+            <div style="margin-top: 20px;">
+                <h3 style="font-size: 1.2rem; color: var(--accent); margin-bottom: 10px;">Мои спортивные достижения:</h3>
+                <div class="achievement-badge">
+                    <i class="fas fa-trophy"></i> Участие в 3 соревнованиях
+                </div>
+                <div class="achievement-badge">
+                    <i class="fas fa-award"></i> 2 место в спаррингах
+                </div>
+                <div class="achievement-badge">
+                    <i class="fas fa-star"></i> Лучшая техника ударов ногами
+                </div>
+            </div>
+        </section>
+        
+        <section id="wishlist">
+            <h2><i class="fas fa-gift"></i> Мой виш-лист</h2>
+            <p>Это вещи, о которых я мечтаю и которые помогут мне развиваться в моих увлечениях:</p>
+            
+            <div class="wish-grid">
+                <div class="wish-card">
+                    <div class="wish-icon"><i class="fas fa-guitar"></i></div>
+                    <h3>Электрогитара</h3>
+                    <p>Чтобы играть более сложные композиции и экспериментировать со звуком. Хочу научиться играть рок-композиции.</p>
+                    <div class="price">Высокий приоритет</div>
+                    <span class="priority" style="background-color: var(--secondary);">🔥 Горячее желание</span>
+                </div>
+                
+                <div class="wish-card">
+                    <div class="wish-icon"><i class="fas fa-ticket-alt"></i></div>
+                    <h3>Билет на концерт</h3>
+                    <p>Хочу посетить концерты моих любимых исполнителей: Алёны Швец, Монеточки и Noize MC.</p>
+                    <div class="price">Средний приоритет</div>
+                    <span class="priority">🎵 Музыкальная мечта</span>
+                </div>
+                
+                <div class="wish-card">
+                    <div class="wish-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Samsung S24 Ultra</h3>
+                    <p>Для записи своих выступлений, создания музыкального контента и общения с друзьями-музыкантами.</p>
+                    <div class="price">Высокий приоритет</div>
+                    <span class="priority" style="background-color: var(--secondary);">📱 Для творчества</span>
+                </div>
+                
+                <div class="wish-card">
+                    <div class="wish-icon"><i class="fas fa-compact-disc"></i></div>
+                    <h3>Новые струны для гитары</h3>
+                    <p>Качественные струны для чистого звучания моей гитары во время домашних концертов.</p>
+                    <div class="price">Низкий приоритет</div>
+                    <span class="priority" style="background-color: var(--primary);">🎶 Аксессуар</span>
+                </div>
+                
+                <div class="wish-card">
+                    <div class="wish-icon"><i class="fas fa-book"></i></div>
+                    <h3>Самоучитель по гитаре</h3>
+                    <p>Книга с нотами и табулатурами современных песен для расширения репертуара.</p>
+                    <div class="price">Средний приоритет</div>
+                    <span class="priority">📚 Для обучения</span>
+                </div>
+                
+                <div class="wish-card">
+                    <div class="wish-icon"><i class="fas fa-tshirt"></i></div>
+                    <h3>Футболка с принтом</h3>
+                    <p>С изображением моих любимых музыкантов или гитар для вдохновения.</p>
+                    <div class="price">Низкий приоритет</div>
+                    <span class="priority" style="background-color: var(--primary);">👕 Стиль</span>
+                </div>
+            </div>
+        </section>
+        
+        <section id="plans">
+            <h2><i class="fas fa-flag-checkered"></i> Мои планы и цели</h2>
+            <p>В ближайшем будущем я хочу:</p>
+            <ul>
+                <li>Научиться играть на гитаре перебором, а не только боем</li>
+                <li>Сдать экзамен на следующий пояс в тхэквондо</li>
+                <li>Выступить с гитарой на школьном концерте</li>
+                <li>Разучить больше песен Монеточки и Алёны Швец</li>
+                <li>Принять участие в соревнованиях по тхэквондо</li>
+                <li>Начать записывать свои каверы на песни</li>
+            </ul>
+            <p>Я верю, что упорство и труд помогут мне достичь всех поставленных целей!</p>
+        </section>
+    </div>
+    
+    <footer>
+        <p class="copyright">© 2023 Портфолио Маши из Каменск-Уральского</p>
+        <p>Автор портфолио: <span class="highlight">Маша</span></p>
+        <p>Все права на музыкальные произведения принадлежат их авторам</p>
+        <p id="seasonGreeting"><i class="fas fa-tree"></i> Счастливого Нового года! <i class="fas fa-tree"></i></p>
+    </footer>
+
+    <script>
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const xmasToggleBtn = document.getElementById('xmasToggle');
+        const body = document.body;
+        const snowflakesContainer = document.getElementById('snowflakes');
+        const garlandContainer = document.getElementById('garland');
+        const seasonGreeting = document.getElementById('seasonGreeting');
+        const skillProgress = document.getElementById('skillProgress');
+        const skillPercent = document.getElementById('skillPercent');
+        
+        let isLightTheme = localStorage.getItem('isLightTheme') === 'true';
+        let isXmasTheme = localStorage.getItem('isXmasTheme') !== 'false';
+        
+        function initThemes() {
+            if (isLightTheme) {
+                body.classList.add('light-theme');
+                themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i> Темная тема';
+                themeToggleBtn.classList.add('active');
+            } else {
+                body.classList.remove('light-theme');
+                themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i> Светлая тема';
+                themeToggleBtn.classList.remove('active');
+            }
+            
+            if (isXmasTheme) {
+                body.classList.add('xmas-theme');
+                xmasToggleBtn.innerHTML = '<i class="fas fa-home"></i> Обычная';
+                xmasToggleBtn.classList.add('active');
+                seasonGreeting.innerHTML = '<i class="fas fa-tree"></i> Счастливого Нового года! <i class="fas fa-tree"></i>';
+                createSnowflakes();
+                createGarland();
+            } else {
+                body.classList.remove('xmas-theme');
+                xmasToggleBtn.innerHTML = '<i class="fas fa-tree"></i> Новогодняя';
+                xmasToggleBtn.classList.remove('active');
+                seasonGreeting.innerHTML = '<i class="fas fa-heart"></i> Спасибо за просмотр! <i class="fas fa-heart"></i>';
+                clearSnowflakes();
+                clearGarland();
+            }
+            
+            saveThemeSettings();
+            animateProgressBar();
+        }
+        
+        function animateProgressBar() {
+            let width = 0;
+            const targetWidth = 72;
+            const interval = setInterval(() => {
+                if (width >= targetWidth) {
+                    clearInterval(interval);
+                } else {
+                    width++;
+                    skillProgress.style.width = width + '%';
+                    skillPercent.textContent = width + '%';
+                }
+            }, 20);
+        }
+        
+        themeToggleBtn.addEventListener('click', () => {
+            isLightTheme = !isLightTheme;
+            
+            if (isLightTheme) {
+                body.classList.add('light-theme');
+                themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i> Темная тема';
+                themeToggleBtn.classList.add('active');
+            } else {
+                body.classList.remove('light-theme');
+                themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i> Светлая тема';
+                themeToggleBtn.classList.remove('active');
+            }
+            
+            saveThemeSettings();
+        });
+        
+        xmasToggleBtn.addEventListener('click', () => {
+            isXmasTheme = !isXmasTheme;
+            
+            if (isXmasTheme) {
+                body.classList.add('xmas-theme');
+                xmasToggleBtn.innerHTML = '<i class="fas fa-home"></i> Обычная';
+                xmasToggleBtn.classList.add('active');
+                seasonGreeting.innerHTML = '<i class="fas fa-tree"></i> Счастливого Нового года! <i class="fas fa-tree"></i>';
+                createSnowflakes();
+                createGarland();
+            } else {
+                body.classList.remove('xmas-theme');
+                xmasToggleBtn.innerHTML = '<i class="fas fa-tree"></i> Новогодняя';
+                xmasToggleBtn.classList.remove('active');
+                seasonGreeting.innerHTML = '<i class="fas fa-heart"></i> Спасибо за просмотр! <i class="fas fa-heart"></i>';
+                clearSnowflakes();
+                clearGarland();
+            }
+            
+            saveThemeSettings();
+        });
+        
+        function createSnowflakes() {
+            clearSnowflakes();
+            
+            for (let i = 0; i < 50; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                
+                const size = Math.random() * 10 + 5;
+                const startX = Math.random() * 100;
+                const duration = Math.random() * 10 + 10;
+                const delay = Math.random() * 10;
+                
+                snowflake.style.width = `${size}px`;
+                snowflake.style.height = `${size}px`;
+                snowflake.style.left = `${startX}vw`;
+                snowflake.style.animationDuration = `${duration}s`;
+                snowflake.style.animationDelay = `${delay}s`;
+                snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+                
+                snowflakesContainer.appendChild(snowflake);
+            }
+        }
+        
+        function clearSnowflakes() {
+            snowflakesContainer.innerHTML = '';
+        }
+        
+        function createGarland() {
+            clearGarland();
+            
+            const colors = ['#ff0000', '#00ff00', '#ffff00', '#ff00ff', '#00ffff'];
+            
+            for (let i = 0; i < 25; i++) {
+                const light = document.createElement('span');
+                light.classList.add('light');
+                
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const duration = Math.random() * 2 + 1;
+                const delay = Math.random() * 2;
+                
+                light.style.backgroundColor = color;
+                light.style.boxShadow = `0 0 10px ${color}`;
+                light.style.animationDuration = `${duration}s`;
+                light.style.animationDelay = `${delay}s`;
+                
+                garlandContainer.appendChild(light);
+            }
+        }
+        
+        function clearGarland() {
+            garlandContainer.innerHTML = '';
+        }
+        
+        function saveThemeSettings() {
+            localStorage.setItem('isLightTheme', isLightTheme);
+            localStorage.setItem('isXmasTheme', isXmasTheme);
+        }
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        document.addEventListener('DOMContentLoaded', initThemes);
+    </script>
+</body>
+</html>
